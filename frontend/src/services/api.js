@@ -1,7 +1,12 @@
 import axios from 'axios';
 
+const defaultApiUrl =
+  typeof window !== 'undefined' && window.location.hostname.endsWith('.onrender.com')
+    ? 'https://campusdrive-backend-9rfq.onrender.com'
+    : 'http://localhost:5000';
+
 export const API_BASE_URL = (
-  import.meta.env.VITE_API_URL || 'http://localhost:5000'
+  import.meta.env.VITE_API_URL || defaultApiUrl
 ).replace(/\/+$/, '');
 
 const api = axios.create({

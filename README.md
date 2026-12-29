@@ -166,7 +166,8 @@ See [docs/deployment-guide.md](docs/deployment-guide.md) for complete step-by-st
 ## 7. Important Links
 
 - **GitHub Repository**: https://github.com/2025b0101149/campusdrive
-- **Backend Live URL (Render)**: https://campusdrive-backend-9rfq.onrender.com
+- **Frontend Live URL (Render Static Site)**: https://campusdrive-cser.onrender.com
+- **Backend Live URL (Render Web Service)**: https://campusdrive-backend-9rfq.onrender.com
 - **Backend Health Endpoint**: https://campusdrive-backend-9rfq.onrender.com/health
 - **Architecture Document**: [docs/architecture.md](docs/architecture.md)
 - **Architecture Diagram (PNG / PDF)**: [docs/architecture-diagram.png](docs/architecture-diagram.png) | [docs/architecture-diagram.pdf](docs/architecture-diagram.pdf)
