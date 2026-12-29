@@ -10,8 +10,8 @@ CampusDrive is a **shared-deployment, strictly isolated multi-tenant SaaS cloud 
 
 ```mermaid
 flowchart LR
-    U["ABES Club / Dept Users"] -->|HTTPS| FE["Vercel: React 19 + Vite + Tailwind"]
-    FE -->|REST + JWT + X-Tenant-ID| API["Render: Node.js + Express API"]
+    U["ABES Club / Dept Users"] -->|HTTPS| FE["Render Static Site: React 19 + Vite + Tailwind"]
+    FE -->|REST + JWT + X-Tenant-ID| API["Render Web Service: Node.js + Express API"]
     API -->|ACID SQL Pool| DB["Supabase PostgreSQL"]
     API -->|Private S3-compatible API| ST["Supabase Storage Bucket"]
     PUB["External Share Recipient"] -->|"GET /s/:token (10-min TTL)"| API

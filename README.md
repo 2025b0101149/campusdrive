@@ -41,7 +41,7 @@ All mandatory parameters are enforced centrally in [`backend/src/config/systemCo
 ### Technology Stack
 - **Frontend**: React 19, Vite, Tailwind CSS v4, React Router, Axios, Recharts, Lucide React
 - **Backend**: Node.js, Express.js, PostgreSQL (`pg`), JWT (`jsonwebtoken`), `bcryptjs`, Multer (`memoryStorage`), Helmet, Express Rate Limit
-- **Cloud Services**: Vercel (Frontend), Render (Backend), Supabase PostgreSQL (Database), Supabase Storage (Private Object Storage)
+- **Cloud Services**: Render Static Site (Frontend), Render Web Service (Backend), Supabase PostgreSQL (Database), Supabase Storage (Private Object Storage), GitHub (Version Control)
 
 ### Architecture Diagram
 ![CampusDrive Architecture Diagram](docs/architecture-diagram.png)
@@ -72,8 +72,8 @@ CampusDrive is engineered exclusively on free-tier cloud plans requiring **no cr
 
 | Layer | Provider | Plan Used | Free-Tier Limits |
 |---|---|---|---|
-| **Frontend Hosting** | Vercel | Hobby (Free) | 100 GB bandwidth/month, automatic HTTPS & SPA routing |
-| **Backend API** | Render | Free Web Service | 750 free instance hours/month, Node.js runtime, `/health` probe |
+| **Frontend Hosting** | Render Static Site | Free Tier | Automatic HTTPS, global CDN & SPA rewrite (`/* -> /index.html`) |
+| **Backend API** | Render Web Service | Free Tier | 750 free instance hours/month, Node.js runtime, `/health` probe |
 | **Relational Database** | Supabase | Free Tier | 500 MB PostgreSQL database, SSL pooler |
 | **Object Storage** | Supabase Storage | Free Tier | 1 GB private storage bucket, 2 GB egress |
 | **Source Control** | GitHub | Free | Public/private repositories & Git commit SHA tracking |
@@ -159,7 +159,7 @@ All tenant-scoped API endpoints require `Authorization: Bearer <token>` and `X-T
 - **Shares, Activity & Dashboard**: `GET /api/shares`, `DELETE /api/shares/:shareId`, `GET /api/shares/public/:token`, `GET /api/activity`, `GET /api/dashboard/stats`, `GET /api/config`
 
 ### Deployment Instructions
-See [docs/deployment-guide.md](docs/deployment-guide.md) for complete step-by-step instructions for Supabase, Render ([render.yaml](render.yaml)), and Vercel ([frontend/vercel.json](frontend/vercel.json)).
+See [docs/deployment-guide.md](docs/deployment-guide.md) for complete step-by-step instructions for Supabase, Render Web Service, and Render Static Site ([render.yaml](render.yaml)).
 
 ---
 

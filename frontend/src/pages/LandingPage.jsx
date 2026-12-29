@@ -161,7 +161,7 @@ export default function LandingPage() {
             </h2>
             <p className="text-sm text-slate-600 mt-2">
               Built on React, Express, Supabase PostgreSQL, and Supabase Object Storage with 100%
-              free-tier cloud infrastructure.
+              free-tier Render &amp; Supabase infrastructure.
             </p>
           </div>
 
@@ -191,7 +191,7 @@ export default function LandingPage() {
               CampusDrive • Fundamental Cloud Computing (25VA302) • ABES Engineering College
             </span>
           </div>
-          <span>Zero-Cost Cloud Stack: Vercel • Render • Supabase</span>
+          <span>Zero-Cost Cloud Stack: Render Static Site • Render Web Service • Supabase • GitHub</span>
         </div>
       </footer>
     </div>

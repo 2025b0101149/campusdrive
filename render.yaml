@@ -13,7 +13,7 @@ services:
       - key: PORT
         value: 10000
       - key: ROLL_NO
-        sync: false
+        value: "2500320100216"
       - key: DATABASE_URL
         sync: false
       - key: JWT_SECRET
@@ -26,3 +26,17 @@ services:
         value: campusdrive-files
       - key: FRONTEND_URL
         sync: false
+
+  - type: web
+    name: campusdrive-frontend
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: VITE_API_URL
+        value: https://campusdrive-backend-9rfq.onrender.com

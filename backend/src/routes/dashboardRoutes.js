@@ -24,6 +24,40 @@ router.get('/config', (_req, res) => {
   });
 });
 
+router.get('/diagnostics', async (_req, res) => {
+  let dbConnected = false;
+  let schemaReady = false;
+  let dbErrorCode = null;
+
+  try {
+    await db.query('SELECT 1');
+    dbConnected = true;
+    const tbl = await db.query(
+      `SELECT to_regclass('public.users') AS users_table, to_regclass('public.tenants') AS tenants_table`
+    );
+    schemaReady = Boolean(tbl.rows[0]?.users_table && tbl.rows[0]?.tenants_table);
+  } catch (err) {
+    dbErrorCode = err.code || 'DB_CONNECTION_ERROR';
+  }
+
+  const storageConfigured = Boolean(
+    process.env.SUPABASE_URL &&
+      process.env.SUPABASE_SERVICE_ROLE_KEY &&
+      (process.env.SUPABASE_STORAGE_BUCKET || 'campusdrive-files')
+  );
+
+  res.status(dbConnected && schemaReady ? 200 : 503).json({
+    success: dbConnected && schemaReady,
+    data: {
+      dbConnected,
+      schemaReady,
+      dbErrorCode,
+      storageConfigured,
+      jwtConfigured: Boolean(process.env.JWT_SECRET && process.env.JWT_SECRET.length >= 16),
+    },
+  });
+});
+
 router.get('/dashboard/stats', authenticate, requireTenantMember(), async (req, res, next) => {
   try {
     const [usage, recentFiles, activityData, membersRes, activeSharesRes] = await Promise.all([

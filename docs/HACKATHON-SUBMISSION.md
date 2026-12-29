@@ -9,11 +9,11 @@
 | **Course** | Fundamental Cloud Computing (`25VA302`) |
 | **Problem Statement** | Problem Statement 3 — Multi-Tenant SaaS File Vault (`CampusDrive`) |
 | **GitHub Repository** | https://github.com/2025b0101149/campusdrive |
-| **Backend Live URL (Render)** | https://campusdrive-backend-9rfq.onrender.com |
+| **Backend Live URL (Render Web Service)** | https://campusdrive-backend-9rfq.onrender.com |
 | **Health Endpoint** | https://campusdrive-backend-9rfq.onrender.com/health |
 | **Database** | Supabase PostgreSQL |
 | **Object Storage** | Supabase Storage (Private Bucket: `campusdrive-files`) |
-| **Frontend Hosting** | Vercel |
+| **Frontend Hosting** | Render Static Site |
 
 ---
 
