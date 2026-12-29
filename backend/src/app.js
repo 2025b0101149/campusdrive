@@ -10,7 +10,7 @@ const { publicShareRouter, apiShareRouter } = require('./routes/shareRoutes');
 const activityRoutes = require('./routes/activityRoutes');
 const dashboardRoutes = require('./routes/dashboardRoutes');
 const { generalLimiter } = require('./middleware/rateLimiter');
-const { notFoundHandler, errorHandler } = require('./middleware/errorHandler');
+const { AppError, notFoundHandler, errorHandler } = require('./middleware/errorHandler');
 
 function createAllowedOrigins() {
   const raw = process.env.FRONTEND_URL || 'http://localhost:5173';
@@ -42,7 +42,7 @@ function createApp() {
         if (allowedOrigins.includes(normalized) || allowedOrigins.includes('*')) {
           return callback(null, true);
         }
-        return callback(new Error(`CORS origin not allowed: ${origin}`));
+        return callback(new AppError(403, 'CORS_NOT_ALLOWED', `CORS origin not allowed: ${origin}`));
       },
       credentials: true,
       allowedHeaders: ['Content-Type', 'Authorization', 'X-Tenant-ID'],

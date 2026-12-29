@@ -7,7 +7,7 @@ const router = express.Router();
 router.get('/health', (_req, res) => {
   res.status(200).json({
     status: 'ok',
-    roll_no: process.env.ROLL_NO || 'YOUR_ROLL_NUMBER',
+    roll_no: process.env.ROLL_NO || '2500320100216',
     problem: SYSTEM_CONFIG.PROBLEM_NUMBER,
     commit: getCommitHash(),
   });

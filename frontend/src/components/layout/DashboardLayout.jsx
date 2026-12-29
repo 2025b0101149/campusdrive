@@ -23,6 +23,7 @@ import { useToast } from '../../context/ToastContext';
 import api from '../../services/api';
 import Modal from '../common/Modal';
 import Badge from '../common/Badge';
+import UploadModal from '../files/UploadModal';
 
 const NAV_ITEMS = [
   { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
@@ -37,6 +38,7 @@ const NAV_ITEMS = [
 export default function DashboardLayout({ children, onOpenUpload, title, subtitle, actions }) {
   const { user, tenants, activeTenant, selectTenant, logout, refreshProfile } = useAuth();
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [fallbackUploadOpen, setFallbackUploadOpen] = useState(false);
   const [workspaceModalMode, setWorkspaceModalMode] = useState(null); // 'create' | 'join' | null
   const [wsName, setWsName] = useState('');
   const [wsDept, setWsDept] = useState('');
@@ -176,11 +178,11 @@ export default function DashboardLayout({ children, onOpenUpload, title, subtitl
         </div>
 
         {/* Upload CTA */}
-        {activeTenant && onOpenUpload && (
+        {activeTenant && (
           <div className="px-4 pt-4">
             <button
               type="button"
-              onClick={onOpenUpload}
+              onClick={() => (onOpenUpload ? onOpenUpload() : setFallbackUploadOpen(true))}
               className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold shadow-sm shadow-blue-600/20 transition-all"
             >
               <Upload className="w-4 h-4" />
@@ -373,6 +375,14 @@ export default function DashboardLayout({ children, onOpenUpload, title, subtitl
           </div>
         </form>
       </Modal>
+
+      {!onOpenUpload && (
+        <UploadModal
+          isOpen={fallbackUploadOpen}
+          onClose={() => setFallbackUploadOpen(false)}
+          onUploaded={() => navigate('/files')}
+        />
+      )}
     </div>
   );
 }

@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const jwt = require('jsonwebtoken');
 
 process.env.JWT_SECRET = 'test_secret_key_for_campusdrive_testing_32chars';
-process.env.ROLL_NO = '2023B01010001';
+process.env.ROLL_NO = '2500320100216';
 process.env.FRONTEND_URL = 'http://localhost:5173';
 
 const db = require('../src/config/db');
@@ -442,7 +442,7 @@ test('End-to-end API security, isolation, quota, versioning, restore, sharing, a
     const healthJson = await healthRes.json();
     assert.equal(healthJson.status, 'ok');
     assert.equal(healthJson.problem, 3);
-    assert.equal(healthJson.roll_no, '2023B01010001');
+    assert.equal(healthJson.roll_no, '2500320100216');
     assert.ok(healthJson.commit);
 
     // 2. Unauthorized API call blocked

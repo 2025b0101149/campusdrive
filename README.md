@@ -1,25 +1,25 @@
 # CampusDrive — Multi-Tenant SaaS File Vault
 
 **ABES Engineering College Cloud Hackathon 2026 – Problem Statement 3**  
-Course: **Fundamental Cloud Computing (25VA302)**
+**Developer:** Anmol Teotia | **Roll Number:** `2500320100216` | **Course:** Fundamental Cloud Computing (`25VA302`)
 
 ---
 
 ## 1. Project Overview
 
-**CampusDrive** is a production-quality, multi-tenant SaaS cloud file vault built for **ABES Engineering College clubs and departments**. Multiple independent clubs and departments share a single cloud deployment while maintaining strictly isolated private workspaces.
+**CampusDrive** is a production-quality, multi-tenant SaaS cloud file vault designed for **ABES Engineering College clubs and departments**. Multiple independent clubs and departments share a single cloud deployment while maintaining strictly isolated private workspaces.
 
 Key capabilities include:
 - **Isolated Multi-Tenant Workspaces**: Each club or department receives an isolated workspace with its own private files, storage quota, members, invite codes, share links, and audit trail.
 - **Role-Based Access Control (RBAC)**: `Owner` (full workspace, invite, member, and deduplication settings management) and `Member` (file upload, preview, download, version restoration, and sharing).
-- **Real Cloud Persistence**: Files are streamed directly through a stateless Node.js/Express API to private **Supabase Object Storage**, while metadata, versions, quotas, share tokens, and activity logs reside in **Supabase PostgreSQL**.
+- **Real Cloud Persistence**: Files are streamed through a stateless Node.js/Express API directly to private **Supabase Object Storage**, while metadata, versions, quotas, share tokens, and activity logs reside in **Supabase PostgreSQL**.
 - **Version History & Auto-Pruning**: Re-uploading a filename automatically creates a new version, retains only the latest **3 versions**, prunes older versions from both PostgreSQL and Supabase Storage, and supports 1-click restoration.
 - **10-Minute Expiring Share Links**: Cryptographically random 256-bit share tokens (`/s/:token`) allow controlled external downloads for exactly 10 minutes without ever exposing private Supabase Storage URLs.
 - **Bonus Features**:
   - Per-tenant **SHA-256 Content Deduplication** (counts identical content once per tenant when enabled without breaking tenant isolation).
   - Interactive **Recharts Storage Usage Dashboard**.
   - In-browser **PDF & Image Previews**.
-  - Zero-cost **AI Document Tagging & Summary** (with optional free Hugging Face API support and built-in deterministic PDF/document analyzer fallback).
+  - Zero-cost **AI Document Tagging & Summary** (optional free Hugging Face API support + built-in deterministic PDF/document analyzer fallback).
 
 ---
 
@@ -44,9 +44,12 @@ All mandatory parameters are enforced centrally in [`backend/src/config/systemCo
 - **Cloud Services**: Vercel (Frontend), Render (Backend), Supabase PostgreSQL (Database), Supabase Storage (Private Object Storage)
 
 ### Architecture Diagram
-![CampusDrive Architecture Diagram](docs/architecture-diagram.svg)
+![CampusDrive Architecture Diagram](docs/architecture-diagram.png)
 
-For full Mermaid diagrams, ER schema, and transaction flow, see [docs/architecture.md](docs/architecture.md).
+Additional diagram formats:
+- Vector SVG: [docs/architecture-diagram.svg](docs/architecture-diagram.svg)
+- Printable PDF: [docs/architecture-diagram.pdf](docs/architecture-diagram.pdf)
+- Detailed Mermaid & ER diagrams: [docs/architecture.md](docs/architecture.md)
 
 ### Database Schema (`backend/sql/schema.sql`)
 Normalized PostgreSQL tables with primary keys, foreign keys, unique constraints, indexes, and cascading deletes:
@@ -87,7 +90,7 @@ To scale CampusDrive cleanly to **800 concurrent/registered ABES campus users** 
    - **SHA-256 Deduplication** prevents duplicate uploads of shared handouts/syllabi inside a workspace from consuming extra object storage.
    - **3-Version Retention Cap** bounds per-file storage growth automatically.
    - **800-User Capacity Estimate**: 40 tenants × 15 MB max quota = 600 MB total object storage ceiling, staying well within free/low-cost storage tiers, while database metadata rows (~10–20 MB) fit comfortably in PostgreSQL memory buffers.
-4. **Streaming & Rate Limiting**: Per-IP rate limiters (`authLimiter`, `shareLimiter`, `generalLimiter`) protect against abuse, and migrating from buffered downloads to signed/proxied streams further reduces backend RAM under heavy concurrent downloads.
+4. **Streaming & Rate Limiting**: Per-IP rate limiters (`authLimiter`, `shareLimiter`, `generalLimiter`) protect against abuse, and migrating from buffered downloads to proxied streams further reduces backend RAM under heavy concurrent downloads.
 
 ---
 
@@ -97,15 +100,17 @@ To scale CampusDrive cleanly to **800 concurrent/registered ABES campus users** 
 
 1. **Clone & install dependencies**:
    ```bash
+   git clone https://github.com/2025b0101149/campusdrive.git
+   cd campusdrive
    cd backend && npm install
    cd ../frontend && npm install
    ```
 2. **Configure environment variables**:
-   - Copy `backend/.env.example` to `backend/.env` and fill in your Supabase `DATABASE_URL`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `JWT_SECRET`, and `ROLL_NO`.
-   - Copy `frontend/.env.example` to `frontend/.env` (`VITE_API_URL=http://localhost:5000`).
-3. **Initialize PostgreSQL schema**:
-   - Run `backend/sql/schema.sql` in the Supabase SQL Editor (or run `npm run db:init` inside `backend/`).
+   - Copy `backend/.env.example` to `backend/.env` and fill in your Supabase `DATABASE_URL` (use the Supabase Pooler URI for IPv4 compatibility), `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `JWT_SECRET`, and `ROLL_NO=2500320100216`.
+   - Copy `frontend/.env.example` to `frontend/.env` (`VITE_API_URL=http://localhost:5000` for local dev, or `https://campusdrive-backend-9rfq.onrender.com` for production).
+3. **Initialize PostgreSQL schema & Storage**:
    - Create a **private** Supabase Storage bucket named `campusdrive-files`.
+   - Run `backend/sql/schema.sql` in the Supabase SQL Editor (the backend also auto-verifies/initializes idempotent schema tables on startup).
 4. **Start development servers**:
    ```bash
    # Terminal 1 (Backend on http://localhost:5000)
@@ -122,12 +127,12 @@ Run the automated backend unit, security, quota, versioning, deduplication, and 
 cd backend
 npm test
 ```
-To verify connectivity against your live Supabase PostgreSQL + Supabase Storage after configuring `backend/.env`:
+Verify connectivity against live Supabase PostgreSQL + Supabase Storage (with `backend/.env` configured):
 ```bash
 cd backend
 node tests/liveSupabaseVerification.js
 ```
-To build and verify the production frontend bundle:
+Build and verify the production frontend bundle:
 ```bash
 cd frontend
 npm run build
@@ -140,7 +145,7 @@ All tenant-scoped API endpoints require `Authorization: Bearer <token>` and `X-T
 #### Mandatory Endpoints
 | Method | Endpoint | Auth | Description |
 |---|---|---|---|
-| `GET` | `/health` | Public | Returns `{ status: "ok", roll_no, problem: 3, commit }` |
+| `GET` | `/health` | Public | Returns `{"status":"ok","roll_no":"2500320100216","problem":3,"commit":"<git-sha>"}` |
 | `POST` | `/api/files` | JWT + Member | Upload file (`multipart/form-data`, field `file`), enforces format, 15 MB quota & 3-version limit |
 | `GET` | `/api/files` | JWT + Member | List tenant files (`?search=&type=&sortBy=date\|name\|size&sortOrder=asc\|desc`) |
 | `POST` | `/api/files/:id/share` | JWT + Member | Create 10-minute expiring share link (`/s/:token`) |
@@ -154,24 +159,23 @@ All tenant-scoped API endpoints require `Authorization: Bearer <token>` and `X-T
 - **Shares, Activity & Dashboard**: `GET /api/shares`, `DELETE /api/shares/:shareId`, `GET /api/shares/public/:token`, `GET /api/activity`, `GET /api/dashboard/stats`, `GET /api/config`
 
 ### Deployment Instructions
-See [docs/deployment-guide.md](docs/deployment-guide.md) for complete step-by-step instructions for Supabase, Render (`render.yaml`), and Vercel (`frontend/vercel.json`).
-
-### Screenshots
-> Add screenshots of your deployed Dashboard, My Files, Version History, Shared Files, Storage Usage, and Activity Logs here after deploying to Vercel & Render.
+See [docs/deployment-guide.md](docs/deployment-guide.md) for complete step-by-step instructions for Supabase, Render ([render.yaml](render.yaml)), and Vercel ([frontend/vercel.json](frontend/vercel.json)).
 
 ---
 
 ## 7. Important Links
 
+- **GitHub Repository**: https://github.com/2025b0101149/campusdrive
+- **Backend Live URL (Render)**: https://campusdrive-backend-9rfq.onrender.com
+- **Backend Health Endpoint**: https://campusdrive-backend-9rfq.onrender.com/health
 - **Architecture Document**: [docs/architecture.md](docs/architecture.md)
+- **Architecture Diagram (PNG / PDF)**: [docs/architecture-diagram.png](docs/architecture-diagram.png) | [docs/architecture-diagram.pdf](docs/architecture-diagram.pdf)
+- **2–3 Minute Demo Script**: [docs/DEMO-SCRIPT.md](docs/DEMO-SCRIPT.md)
+- **Hackathon Submission Summary**: [docs/HACKATHON-SUBMISSION.md](docs/HACKATHON-SUBMISSION.md)
 - **Deployment Guide**: [docs/deployment-guide.md](docs/deployment-guide.md)
-- **Frontend Live URL (Vercel)**: _Add your deployed Vercel URL after deployment_
-- **Backend Live URL (Render)**: _Add your deployed Render URL after deployment_
-- **Backend Health Endpoint**: _`<RENDER_URL>/health`_
-- **GitHub Repository**: _Add your GitHub repository URL after pushing_
 
 ---
 
 ## 8. Declaration
 
-I declare that **CampusDrive** has been designed and implemented individually as part of **Fundamental Cloud Computing (25VA302)** for the **ABES Engineering College Cloud Hackathon 2026 – Problem Statement 3**, strictly utilizing zero-cost cloud services and enforcing multi-tenant isolation, 15 MB storage quotas, 3-version retention, and 10-minute expiring share links.
+I, **Anmol Teotia** (Roll Number: `2500320100216`), declare that **CampusDrive** has been designed and implemented individually as part of **Fundamental Cloud Computing (25VA302)** for the **ABES Engineering College Cloud Hackathon 2026 – Problem Statement 3**, strictly utilizing zero-cost cloud services and enforcing multi-tenant isolation, 15 MB storage quotas, 3-version retention, and 10-minute expiring share links.

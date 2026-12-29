@@ -2,6 +2,18 @@ const { Pool } = require('pg');
 
 let pool = null;
 
+function sanitizeConnectionString(rawUrl, isLocal) {
+  if (isLocal) return rawUrl;
+  try {
+    const parsed = new URL(rawUrl);
+    // Remove sslmode query parameter so pg's ssl: { rejectUnauthorized: false } is honored
+    parsed.searchParams.delete('sslmode');
+    return parsed.toString();
+  } catch {
+    return rawUrl;
+  }
+}
+
 function getPool() {
   if (!pool) {
     if (!process.env.DATABASE_URL) {
@@ -13,7 +25,7 @@ function getPool() {
       process.env.DATABASE_URL.includes('127.0.0.1');
 
     pool = new Pool({
-      connectionString: process.env.DATABASE_URL,
+      connectionString: sanitizeConnectionString(process.env.DATABASE_URL, isLocal),
       ssl: isLocal ? false : { rejectUnauthorized: false },
       max: 10,
       idleTimeoutMillis: 30000,
