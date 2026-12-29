@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 640" width="1100" height="640" font-family="Inter, Segoe UI, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#eff6ff"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrowGray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <rect width="1100" height="640" fill="url(#bgGrad)" rx="16"/>
+
+  <!-- Title -->
+  <text x="550" y="42" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">
+    CampusDrive — Multi-Tenant SaaS Cloud Architecture (Problem Statement 3)
+  </text>
+  <text x="550" y="66" text-anchor="middle" font-size="13" fill="#475569">
+    Zero-Cost Stack: Vercel (React + Vite) • Render (Node + Express) • Supabase (PostgreSQL + Private Storage)
+  </text>
+
+  <!-- Client / Vercel -->
+  <rect x="40" y="120" width="250" height="400" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <rect x="40" y="120" width="250" height="44" rx="16" fill="#0f172a"/>
+  <text x="165" y="147" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">Vercel (Frontend SPA)</text>
+
+  <rect x="60" y="185" width="210" height="72" rx="10" fill="#eff6ff" stroke="#93c5fd"/>
+  <text x="165" y="210" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">React 19 + Vite + Tailwind</text>
+  <text x="165" y="230" text-anchor="middle" font-size="11" fill="#3b82f6">12 Responsive SaaS Pages</text>
+  <text x="165" y="246" text-anchor="middle" font-size="11" fill="#3b82f6">Recharts + Lucide Icons</text>
+
+  <rect x="60" y="275" width="210" height="75" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="165" y="300" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Axios Interceptor</text>
+  <text x="165" y="319" text-anchor="middle" font-size="11" fill="#475569">Authorization: Bearer &lt;JWT&gt;</text>
+  <text x="165" y="336" text-anchor="middle" font-size="11" fill="#475569">X-Tenant-ID: &lt;tenant_uuid&gt;</text>
+
+  <rect x="60" y="370" width="210" height="125" rx="10" fill="#f0fdf4" stroke="#86efac"/>
+  <text x="165" y="395" text-anchor="middle" font-size="12" font-weight="700" fill="#166534">ABES Club Workspaces</text>
+  <text x="165" y="418" text-anchor="middle" font-size="11" fill="#15803d">• Tenant A: Robotics Club</text>
+  <text x="165" y="438" text-anchor="middle" font-size="11" fill="#15803d">• Tenant B: CSE Dept</text>
+  <text x="165" y="458" text-anchor="middle" font-size="11" fill="#15803d">• Tenant C: Cultural Society</text>
+  <text x="165" y="480" text-anchor="middle" font-size="10" fill="#166534">Public /share/:token Viewer</text>
+
+  <!-- Backend / Render -->
+  <rect x="375" y="105" width="335" height="445" rx="16" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <rect x="375" y="105" width="335" height="44" rx="16" fill="#2563eb"/>
+  <text x="542" y="132" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">Render (Stateless Express REST API)</text>
+
+  <rect x="395" y="165" width="295" height="70" rx="10" fill="#eff6ff" stroke="#93c5fd"/>
+  <text x="542" y="188" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">Security &amp; Isolation Middleware</text>
+  <text x="542" y="206" text-anchor="middle" font-size="11" fill="#1d4ed8">Helmet • CORS • Rate Limit • JWT Auth</text>
+  <text x="542" y="222" text-anchor="middle" font-size="11" fill="#1d4ed8">requireTenantMember (DB RBAC + IDOR Block)</text>
+
+  <rect x="395" y="250" width="295" height="75" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="542" y="272" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Central System Config &amp; Validator</text>
+  <text x="542" y="290" text-anchor="middle" font-size="11" fill="#475569">15 MB Quota • 10 Min Share • Max 3 Versions</text>
+  <text x="542" y="307" text-anchor="middle" font-size="11" fill="#475569">Multer MemoryBuffer + Magic-Byte Check (PDF/PNG/JPG/DOCX)</text>
+
+  <rect x="395" y="340" width="295" height="95" rx="10" fill="#fffbeb" stroke="#fcd34d"/>
+  <text x="542" y="362" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">Core Business Services</text>
+  <text x="542" y="380" text-anchor="middle" font-size="11" fill="#78350f">• File &amp; Version Pruning Engine (FOR UPDATE Lock)</text>
+  <text x="542" y="397" text-anchor="middle" font-size="11" fill="#78350f">• SHA-256 Deduplication + AI PDF Tagger</text>
+  <text x="542" y="414" text-anchor="middle" font-size="11" fill="#78350f">• CSPRNG /s/:token Streamer (HTTP 410 on Expiry)</text>
+
+  <rect x="395" y="450" width="295" height="80" rx="10" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="542" y="472" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">API Surface</text>
+  <text x="542" y="490" text-anchor="middle" font-size="10.5" fill="#475569">/health • /api/auth/* • /api/tenants/:id/usage</text>
+  <text x="542" y="507" text-anchor="middle" font-size="10.5" fill="#475569">/api/files/* • /api/files/:id/share • /s/:token • /api/activity</text>
+
+  <!-- Supabase Cloud -->
+  <rect x="795" y="105" width="265" height="445" rx="16" fill="#ffffff" stroke="#059669" stroke-width="2"/>
+  <rect x="795" y="105" width="265" height="44" rx="16" fill="#059669"/>
+  <text x="927" y="132" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">Supabase Cloud (Free Tier)</text>
+
+  <rect x="815" y="170" width="225" height="190" rx="10" fill="#ecfdf5" stroke="#6ee7b7"/>
+  <text x="927" y="195" text-anchor="middle" font-size="13" font-weight="700" fill="#065f46">PostgreSQL Database</text>
+  <text x="927" y="218" text-anchor="middle" font-size="11" fill="#047857">• users &amp; tenants</text>
+  <text x="927" y="236" text-anchor="middle" font-size="11" fill="#047857">• tenant_members (RBAC)</text>
+  <text x="927" y="254" text-anchor="middle" font-size="11" fill="#047857">• invitations (invite codes)</text>
+  <text x="927" y="272" text-anchor="middle" font-size="11" fill="#047857">• files &amp; file_versions (max 3)</text>
+  <text x="927" y="290" text-anchor="middle" font-size="11" fill="#047857">• share_links (10m TTL)</text>
+  <text x="927" y="308" text-anchor="middle" font-size="11" fill="#047857">• activity_logs (audit)</text>
+  <text x="927" y="335" text-anchor="middle" font-size="10" font-weight="600" fill="#065f46">ACID Transactions + Indexes</text>
+
+  <rect x="815" y="380" width="225" height="150" rx="10" fill="#f0f9ff" stroke="#7dd3fc"/>
+  <text x="927" y="405" text-anchor="middle" font-size="13" font-weight="700" fill="#0c4a6e">Supabase Object Storage</text>
+  <text x="927" y="428" text-anchor="middle" font-size="11" fill="#0369a1">Private Bucket: campusdrive-files</text>
+  <text x="927" y="450" text-anchor="middle" font-size="10.5" fill="#0284c7">tenants/&lt;tenant_a&gt;/&lt;uuid&gt;-doc.pdf</text>
+  <text x="927" y="468" text-anchor="middle" font-size="10.5" fill="#0284c7">tenants/&lt;tenant_b&gt;/&lt;uuid&gt;-img.png</text>
+  <text x="927" y="498" text-anchor="middle" font-size="10" font-weight="600" fill="#0c4a6e">Service-Role Access Only (Never Public)</text>
+
+  <!-- Arrows -->
+  <line x1="290" y1="290" x2="370" y2="290" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="330" y="278" text-anchor="middle" font-size="10" font-weight="600" fill="#1e40af">HTTPS REST</text>
+
+  <line x1="710" y1="265" x2="810" y2="265" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="760" y="253" text-anchor="middle" font-size="10" font-weight="600" fill="#1e40af">pg SSL</text>
+
+  <line x1="710" y1="455" x2="810" y2="455" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="760" y="443" text-anchor="middle" font-size="10" font-weight="600" fill="#1e40af">Stream</text>
+
+  <!-- Footer note -->
+  <text x="550" y="595" text-anchor="middle" font-size="12" fill="#475569">
+    No files saved permanently on backend disk • All cross-tenant access verified via PostgreSQL tenant_members
+  </text>
+</svg>
